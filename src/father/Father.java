@@ -68,4 +68,26 @@ public class Father {
             System.out.println("Error al ejecutar el proceso 'Son3': " + e.getMessage());
         }
     }
+
+    public static void createBackup(){
+        Scanner scan = new Scanner(System.in);
+        String fileDirectoryPath;
+        System.out.print("Introduzca la ruta del archivo o directorio para el backup: ");
+        fileDirectoryPath = scan.nextLine();
+        File file = new File(fileDirectoryPath);
+
+        if (!file.exists()) {
+            System.err.println("Error: la ruta \"" + fileDirectoryPath + "\" no es correcta o no es un archivo o no es un directorio");
+            return;
+        }
+
+        try {
+            ProcessBuilder pb = new ProcessBuilder("java", "-jar", "out/artifacts/Son4_jar/Son4.jar", fileDirectoryPath);
+            pb.inheritIO();
+            Process process = pb.start();
+            process.waitFor();
+        } catch (Exception e) {
+            System.out.println("Error al ejecutar el proceso 'Son3': " + e.getMessage());
+        }
+    }
 }

@@ -1,0 +1,12 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="Son4:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/Son4_jar</output-path>
+    <root id="archive" name="Son4.jar">
+      <element id="directory" name="META-INF">
+        <element id="file-copy" path="$PROJECT_DIR$/src/META-INF/4/MANIFEST.MF" />
+        <element id="file-copy" path="$PROJECT_DIR$/src/META-INF/4/META-INF/MANIFEST.MF" />
+      </element>
+      <element id="module-output" name="PF1-DSP" />
+    </root>
+  </artifact>
+</component>
