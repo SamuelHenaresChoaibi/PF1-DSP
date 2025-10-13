@@ -53,6 +53,7 @@ public class MainOptions {
                 Father.listFilesDirectory();
                 break;
             case 3:
+                Father.searchInFile();
                 break;
             case 4:
                 break;
