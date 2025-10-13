@@ -8,25 +8,25 @@ public class Father {
         try {
             ProcessBuilder pb = new ProcessBuilder(
                     "java", "-jar", "out/artifacts/Son1_jar/Son1.jar"
-            );
+                    );
             pb.inheritIO();
             Process process = pb.start();
             process.waitFor();
         } catch (Exception e) {
-            System.out.println("Error al ejecutar el proceso Son1: " + e.getMessage());
+            System.out.println("Error al ejecutar el proceso 'Son1': " + e.getMessage());
         }
     }
 
-    public static void listFilesDirectory(){
+    public static void listFilesDirectory() {
         Scanner scan = new Scanner(System.in);
         System.out.print("Introduce la ruta del directorio: ");
         String directoryPath = scan.nextLine();
         File directory = new File(directoryPath);
 
-        if(!directory.exists() || !directory.isDirectory()){
-             System.err.println("Error: La ruta " + directoryPath + " no es correcta o no es un directorio.");
-             return;
-         }
+        if (!directory.exists() || !directory.isDirectory()) {
+            System.err.println("Error: La ruta \"" + directoryPath + "\" no es correcta o no es un directorio.");
+            return;
+        }
 
         try {
             ProcessBuilder pb = new ProcessBuilder("java", "-jar", "out/artifacts/Son2_jar/Son2.jar", directoryPath);
@@ -34,7 +34,38 @@ public class Father {
             Process process = pb.start();
             process.waitFor();
         } catch (Exception e) {
-            System.out.println("Error al ejecutar el proceso Son2: " + e.getMessage());
+            System.out.println("Error al ejecutar el proceso 'Son2': " + e.getMessage());
+        }
+    }
+
+    public static void searchInFile() {
+        Scanner scan = new Scanner(System.in);
+        String filePath, keyword = "";
+        System.out.print("Introduzca la ruta del archivo: ");
+        filePath = scan.nextLine();
+        File file = new File(filePath);
+
+        if (!file.exists() || !file.isFile()) {
+            System.err.println("Error: la ruta \"" + filePath + "\" no es correcta o no es un archivo");
+            return;
+        }
+
+        while (keyword.isBlank()) {
+            System.out.print("Introduzca la palabra clave (keyword): ");
+            keyword = scan.nextLine().trim();
+            if (keyword.trim().isEmpty()) {
+                System.err.println("Error: la palabra clave no puede estar vacía");
+                keyword = "";
+            }
+        }
+
+        try {
+            ProcessBuilder pb = new ProcessBuilder("java", "-jar", "out/artifacts/Son3_jar/Son3.jar", filePath, keyword);
+            pb.inheritIO();
+            Process process = pb.start();
+            process.waitFor();
+        } catch (Exception e) {
+            System.out.println("Error al ejecutar el proceso 'Son3': " + e.getMessage());
         }
     }
 }
