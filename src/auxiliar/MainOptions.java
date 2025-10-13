@@ -56,6 +56,7 @@ public class MainOptions {
                 Father.searchInFile();
                 break;
             case 4:
+                Father.createBackup();
                 break;
             case 5:
                 break;
