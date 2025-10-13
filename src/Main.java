@@ -17,5 +17,6 @@ void main() throws Exception {
 
         mainOptions.setOption(option);
         mainOptions.chooseAnOption();
+        mainOptions.resetOption();
     }
 }
