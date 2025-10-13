@@ -50,6 +50,7 @@ public class MainOptions {
                 Father.showSystemInfo();
                 break;
             case 2:
+                Father.listFilesDirectory();
                 break;
             case 3:
                 break;
