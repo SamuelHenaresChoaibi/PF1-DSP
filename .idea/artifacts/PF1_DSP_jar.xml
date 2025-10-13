@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="PF1-DSP:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/PF1_DSP_jar</output-path>
+    <root id="archive" name="PF1-DSP.jar">
+      <element id="module-output" name="PF1-DSP" />
+    </root>
+  </artifact>
+</component>
