@@ -62,6 +62,7 @@ public class MainOptions {
                 Father.compressFolder();
                 break;
             case 6:
+                Father.monitorActiveProcesses();
                 break;
             case 7:
                 System.out.println("Ha salido del programa con éxito");
