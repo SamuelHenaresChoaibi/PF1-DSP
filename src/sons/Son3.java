@@ -17,6 +17,7 @@ public class Son3 {
 
         if(!file.exists()){
             System.err.println("No se ha encontrado ningún archivo con la ruta \"" + filePath + "\"");
+            return;
         }
 
         String keyword = args[1];

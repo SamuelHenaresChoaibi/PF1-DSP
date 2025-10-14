@@ -33,7 +33,8 @@ public class Son5 {
         }
 
         String absolutePathTar = compressedDirectories.getAbsolutePath() + File.separator + baseName + ".tar";
-        String command = "cmd /c tar -cf \"" + absolutePathTar + "\" \"" + baseName + "\"";
+        String command = "cmd /c tar -cf \"" + absolutePathTar + "\" \"" + directoryFile.getAbsolutePath() + "\"";
+
         try {
             Process process = Runtime.getRuntime().exec(command);
             int exitCode = process.waitFor();
