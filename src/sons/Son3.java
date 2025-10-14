@@ -1,8 +1,8 @@
 package sons;
 
 import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 
 public class Son3 {
     static void main(String[] args) {
@@ -13,9 +13,12 @@ public class Son3 {
 
         String filePath = args[0];
         String keyword = args[1];
+        String command = "cmd /c findstr \"" + keyword + "\" \"" + filePath + "\"";
         int count = 0;
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+        try {
+            Process process = Runtime.getRuntime().exec(command);
+            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
             String line;
             System.out.println("Líneas encontradas:");
             System.out.println("-------------------");
@@ -31,7 +34,8 @@ public class Son3 {
             }
             System.out.println("-------------------");
             System.out.println("Recuento total de la palabra \"" + keyword + "\": " + count);
-        } catch (IOException e) {
+            process.waitFor();
+        } catch (IOException | InterruptedException e) {
             System.err.println("Error al leer el archivo: " + e.getMessage());
         }
     }
