@@ -59,6 +59,7 @@ public class MainOptions {
                 Father.createBackup();
                 break;
             case 5:
+                Father.compressFolder();
                 break;
             case 6:
                 break;
