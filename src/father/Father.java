@@ -8,7 +8,7 @@ public class Father {
         try {
             ProcessBuilder pb = new ProcessBuilder(
                     "java", "-jar", "out/artifacts/Son1_jar/Son1.jar"
-                    );
+            );
             pb.inheritIO();
             Process process = pb.start();
             process.waitFor();
@@ -69,7 +69,7 @@ public class Father {
         }
     }
 
-    public static void createBackup(){
+    public static void createBackup() {
         Scanner scan = new Scanner(System.in);
         String fileDirectoryPath;
         System.out.print("Introduzca la ruta del archivo o directorio para el backup: ");
@@ -91,26 +91,59 @@ public class Father {
         }
     }
 
-    public static void compressFolder(){
+    public static void compressFolder() {
         Scanner scan = new Scanner(System.in);
         System.out.print("Introduzca la ruta de la carpeta o archivo que desea comprimir: ");
         String directoryPath = scan.nextLine();
         File directory = new File(directoryPath);
 
-        if(!directory.exists()){
+        if (!directory.exists()) {
             System.err.println("Error: no se ha encontrado la ruta " + directoryPath);
             return;
         }
 
-        try{
+        try {
             ProcessBuilder pb = new ProcessBuilder("java", "-jar", "out/artifacts/Son5_jar/Son5.jar", directoryPath);
             pb.inheritIO();
             Process process = pb.start();
             process.waitFor();
-        }catch (Exception e){
+        } catch (Exception e) {
             System.out.println("Error al ejecutar el proceso 'Son5': " + e.getMessage());
 
         }
+    }
 
+    public static void monitorActiveProcesses() {
+        Scanner scan = new Scanner(System.in);
+        System.out.print("¿Desea ver algún proceso en concreto?(S/N): ");
+        String option = scan.nextLine();
+        while (!isValidateOption(option)) {
+            System.out.println("Introduzca una respuesta válida. ¿Desea ver algún proceso en concreto?(S/N): ");
+            option = scan.nextLine();
+        }
+
+        ProcessBuilder pb;
+
+        if (option.equals("N") || option.equals("n")) {
+            pb = new ProcessBuilder("java", "-jar", "out/artifacts/Son6_jar/Son6.jar");
+        } else {
+            System.out.print("Introduzca el proceso en específico que desea visualizar: ");
+            String procesoElegido = scan.nextLine();
+            pb = new ProcessBuilder("java", "-jar", "out/artifacts/Son6_jar/Son6.jar", procesoElegido);
+        }
+
+        try {
+            pb.inheritIO();
+            Process p = pb.start();
+            p.waitFor();
+        } catch (Exception e) {
+            System.err.println("Error al ejecutar el proceso hijo: " + e.getMessage());
+        }
+    }
+
+    private static boolean isValidateOption(String option) {
+        return option.equalsIgnoreCase("S") || option.equalsIgnoreCase("N");
     }
 }
+
+
