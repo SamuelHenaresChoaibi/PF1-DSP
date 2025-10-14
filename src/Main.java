@@ -1,6 +1,6 @@
 import auxiliar.MainOptions;
 
-void main() throws Exception {
+void main() {
     Scanner scan = new Scanner(System.in);
     int option;
     MainOptions mainOptions = new MainOptions();

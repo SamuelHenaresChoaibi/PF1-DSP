@@ -138,7 +138,7 @@ public class Father {
         System.out.print("¿Desea ver algún proceso en concreto?(S/N): ");
         String option = scan.nextLine();
         while (!isValidateOption(option)) {
-            System.out.println("Introduzca una respuesta válida. ¿Desea ver algún proceso en concreto?(S/N): ");
+            System.out.print("Introduzca una respuesta válida. ¿Desea ver algún proceso en concreto?(S/N): ");
             option = scan.nextLine();
         }
 
