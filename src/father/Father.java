@@ -87,7 +87,30 @@ public class Father {
             Process process = pb.start();
             process.waitFor();
         } catch (Exception e) {
-            System.out.println("Error al ejecutar el proceso 'Son3': " + e.getMessage());
+            System.out.println("Error al ejecutar el proceso 'Son4': " + e.getMessage());
         }
+    }
+
+    public static void compressFolder(){
+        Scanner scan = new Scanner(System.in);
+        System.out.print("Introduzca la ruta de la carpeta o archivo que desea comprimir: ");
+        String directoryPath = scan.nextLine();
+        File directory = new File(directoryPath);
+
+        if(!directory.exists()){
+            System.err.println("Error: no se ha encontrado la ruta " + directoryPath);
+            return;
+        }
+
+        try{
+            ProcessBuilder pb = new ProcessBuilder("java", "-jar", "out/artifacts/Son5_jar/Son5.jar", directoryPath);
+            pb.inheritIO();
+            Process process = pb.start();
+            process.waitFor();
+        }catch (Exception e){
+            System.out.println("Error al ejecutar el proceso 'Son5': " + e.getMessage());
+
+        }
+
     }
 }

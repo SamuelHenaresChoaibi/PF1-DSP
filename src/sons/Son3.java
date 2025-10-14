@@ -1,6 +1,7 @@
 package sons;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
@@ -12,8 +13,14 @@ public class Son3 {
         }
 
         String filePath = args[0];
+        File file = new File(filePath);
+
+        if(!file.exists()){
+            System.err.println("No se ha encontrado ningún archivo con la ruta \"" + filePath + "\"");
+        }
+
         String keyword = args[1];
-        String command = "cmd /c findstr \"" + keyword + "\" \"" + filePath + "\"";
+        String command = "cmd /c findstr \"" + keyword + "\" \"" + file.getAbsolutePath() + "\"";
         int count = 0;
 
         try {
