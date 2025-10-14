@@ -1,9 +1,14 @@
 package father;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Father {
+    private static final List<Process> activeSons = new ArrayList<>();
+
+    //Ejercicio 1
     public static void showSystemInfo() {
         try {
             ProcessBuilder pb = new ProcessBuilder(
@@ -11,12 +16,15 @@ public class Father {
             );
             pb.inheritIO();
             Process process = pb.start();
+            addSon(process);
             process.waitFor();
+            removeSon(process);
         } catch (Exception e) {
             System.out.println("Error al ejecutar el proceso 'Son1': " + e.getMessage());
         }
     }
 
+    //Ejercicio 2
     public static void listFilesDirectory() {
         Scanner scan = new Scanner(System.in);
         System.out.print("Introduce la ruta del directorio: ");
@@ -32,12 +40,15 @@ public class Father {
             ProcessBuilder pb = new ProcessBuilder("java", "-jar", "out/artifacts/Son2_jar/Son2.jar", directoryPath);
             pb.inheritIO();
             Process process = pb.start();
+            addSon(process);
             process.waitFor();
+            removeSon(process);
         } catch (Exception e) {
             System.out.println("Error al ejecutar el proceso 'Son2': " + e.getMessage());
         }
     }
 
+    //Ejercicio 3
     public static void searchInFile() {
         Scanner scan = new Scanner(System.in);
         String filePath, keyword = "";
@@ -63,12 +74,15 @@ public class Father {
             ProcessBuilder pb = new ProcessBuilder("java", "-jar", "out/artifacts/Son3_jar/Son3.jar", filePath, keyword);
             pb.inheritIO();
             Process process = pb.start();
+            addSon(process);
             process.waitFor();
+            removeSon(process);
         } catch (Exception e) {
             System.out.println("Error al ejecutar el proceso 'Son3': " + e.getMessage());
         }
     }
 
+    //Ejercicio 4
     public static void createBackup() {
         Scanner scan = new Scanner(System.in);
         String fileDirectoryPath;
@@ -85,12 +99,15 @@ public class Father {
             ProcessBuilder pb = new ProcessBuilder("java", "-jar", "out/artifacts/Son4_jar/Son4.jar", fileDirectoryPath);
             pb.inheritIO();
             Process process = pb.start();
+            addSon(process);
             process.waitFor();
+            removeSon(process);
         } catch (Exception e) {
             System.out.println("Error al ejecutar el proceso 'Son4': " + e.getMessage());
         }
     }
 
+    //Ejercicio 5
     public static void compressFolder() {
         Scanner scan = new Scanner(System.in);
         System.out.print("Introduzca la ruta de la carpeta o archivo que desea comprimir: ");
@@ -106,13 +123,16 @@ public class Father {
             ProcessBuilder pb = new ProcessBuilder("java", "-jar", "out/artifacts/Son5_jar/Son5.jar", directoryPath);
             pb.inheritIO();
             Process process = pb.start();
+            addSon(process);
             process.waitFor();
+            removeSon(process);
         } catch (Exception e) {
             System.out.println("Error al ejecutar el proceso 'Son5': " + e.getMessage());
 
         }
     }
 
+    //Ejercicio 6
     public static void monitorActiveProcesses() {
         Scanner scan = new Scanner(System.in);
         System.out.print("¿Desea ver algún proceso en concreto?(S/N): ");
@@ -134,8 +154,10 @@ public class Father {
 
         try {
             pb.inheritIO();
-            Process p = pb.start();
-            p.waitFor();
+            Process process = pb.start();
+            addSon(process);
+            process.waitFor();
+            removeSon(process);
         } catch (Exception e) {
             System.err.println("Error al ejecutar el proceso hijo: " + e.getMessage());
         }
@@ -143,6 +165,24 @@ public class Father {
 
     private static boolean isValidateOption(String option) {
         return option.equalsIgnoreCase("S") || option.equalsIgnoreCase("N");
+    }
+
+    //Ejercicio 7
+    private static void addSon(Process p) {
+        activeSons.add(p);
+    }
+
+    private static void removeSon(Process p) {
+        activeSons.remove(p);
+    }
+
+    public static boolean hasActiveChildren() {
+        for (Process p : activeSons) {
+            if (p.isAlive()) {
+                return true;
+            }
+        }
+        return false;
     }
 }
 

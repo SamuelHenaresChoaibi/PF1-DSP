@@ -65,8 +65,13 @@ public class MainOptions {
                 Father.monitorActiveProcesses();
                 break;
             case 7:
-                System.out.println("Ha salido del programa con éxito");
-                System.exit(0);
+                if(Father.hasActiveChildren()){
+                    System.out.println("No puede salir: aún hay procesos hijos en ejecución.");
+                }else{
+                    System.out.println("¡Ha salido del programa con éxito!");
+                    System.exit(0);
+                }
+                break;
             default:
                 throw new Exception("Opción no válida");
         }
